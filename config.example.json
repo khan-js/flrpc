@@ -1,0 +1,30 @@
+{
+  "client_id": "YOUR_DISCORD_APPLICATION_ID",
+
+  "details_format": "Working on {project}",
+  "status_text": {
+    "playing": "Cooking (Playing)",
+    "cooking": "Cooking",
+    "idle": "Idling"
+  },
+
+  "large_image_key": "fl_studio",
+  "large_image_text": "FL Studio",
+  "small_image_keys": {
+    "playing": "playing",
+    "cooking": "cooking",
+    "idle": "idle"
+  },
+
+  "show_discord_button": true,
+  "discord_button_label": "Join Discord Community",
+  "discord_invite_url": "https://discord.gg/ycZNxqDXve",
+
+  "hide_project_name": false,
+  "hide_bpm": false,
+
+  "audio_detection": true,
+  "update_interval_seconds": 15,
+  "project_folders": [],
+  "log_level": "INFO"
+}
