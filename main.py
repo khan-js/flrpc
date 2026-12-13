@@ -1,9 +1,9 @@
 """
-FL Studio Discord Rich Presence - system tray application (Windows).
+flrpc - FL Studio Discord Rich Presence (Windows system tray app).
 
-Shows what you are working on in FL Studio on your Discord profile, runs quietly
-in the system tray, logs every problem to fl_rpc_error.log and recovers
-automatically when Discord or FL Studio are closed and reopened.
+Shows your FL Studio activity on your Discord profile, runs quietly in the
+system tray, logs problems to fl_rpc_error.log, and reconnects automatically
+when Discord or FL Studio is closed and reopened.
 
 Community / support: https://discord.gg/ycZNxqDXve
 """
@@ -25,17 +25,24 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any, Optional
 
-APP_NAME = "FL Studio Discord RPC"
+APP_NAME = "flrpc"
 DEFAULT_INVITE = "https://discord.gg/ycZNxqDXve"
+# Replace with your Discord Application ID. Client IDs are public, not secret.
+DEFAULT_CLIENT_ID = "YOUR_APPLICATION_ID"
 UNTITLED = "Untitled Project"
 SECRET = "Secret Project"
 FL_PROCESSES = {"fl64.exe", "fl.exe"}
 TITLE_RE = re.compile(r"^(?P<name>.+?)\s+-\s+FL Studio\b.*$", re.IGNORECASE)
 
-APP_DIR = (Path(sys.executable).resolve().parent
-           if getattr(sys, "frozen", False) else Path(__file__).resolve().parent)
-CONFIG_PATH = APP_DIR / "config.json"
-LOG_PATH = APP_DIR / "fl_rpc_error.log"
+
+def _data_dir() -> Path:
+    base = Path(os.environ.get("APPDATA", str(Path.home()))) / "flrpc"
+    base.mkdir(parents=True, exist_ok=True)
+    return base
+
+
+CONFIG_PATH = _data_dir() / "config.json"
+LOG_PATH = _data_dir() / "fl_rpc_error.log"
 
 DEFAULT_CONFIG: dict[str, Any] = {
     "client_id": "",
@@ -117,7 +124,7 @@ try:
 except Exception as _exc:
     log.critical("Missing dependency or import failure: %s", _exc, exc_info=True)
     message_box(f"{APP_NAME} could not start:\n{_exc}\n\n"
-                "Run: pip install -r requirements.txt\nSee fl_rpc_error.log for details.")
+                f"Details are in {LOG_PATH}")
     sys.exit(1)
 
 try:  # Optional: audio-output detection
@@ -155,27 +162,31 @@ def _merge(base: dict, override: dict) -> None:
 def load_config() -> tuple[dict, Optional[str]]:
     """Return (config, error_message). Never raises."""
     cfg = copy.deepcopy(DEFAULT_CONFIG)
+
     if not CONFIG_PATH.exists():
-        err = "config.json not found - copy config.example.json to config.json"
-        log.error(err)
-        return cfg, err
-    try:
-        data = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
-        if not isinstance(data, dict):
-            raise ValueError("top-level JSON value must be an object")
-        _merge(cfg, data)
-    except (OSError, ValueError) as exc:  # JSONDecodeError is a ValueError
-        err = f"Invalid config.json: {exc}"
-        log.error(err)
-        return copy.deepcopy(DEFAULT_CONFIG), err
+        try:
+            CONFIG_PATH.write_text(json.dumps(DEFAULT_CONFIG, indent=2), encoding="utf-8")
+            log.info("Created default config at %s", CONFIG_PATH)
+        except OSError as exc:
+            log.error("Could not create default config: %s", exc)
+    else:
+        try:
+            data = json.loads(CONFIG_PATH.read_text(encoding="utf-8-sig"))
+            if not isinstance(data, dict):
+                raise ValueError("top-level JSON value must be an object")
+            _merge(cfg, data)
+        except (OSError, ValueError) as exc:  # JSONDecodeError is a ValueError
+            err = f"Invalid config.json: {exc}"
+            log.error(err)
+            return copy.deepcopy(DEFAULT_CONFIG) | {"client_id": DEFAULT_CLIENT_ID}, err
 
     level = getattr(logging, str(cfg.get("log_level", "INFO")).upper(), logging.INFO)
     log.setLevel(level)
 
-    cid = str(cfg.get("client_id", "")).strip()
+    cid = str(cfg.get("client_id", "")).strip() or DEFAULT_CLIENT_ID
     cfg["client_id"] = cid
-    if not cid or not cid.isdigit():
-        err = "Missing or invalid Discord Client ID in config.json"
+    if not cid.isdigit():
+        err = "Missing or invalid Discord Client ID"
         log.error(err)
         return cfg, err
     return cfg, None
@@ -565,7 +576,7 @@ def rpc_worker(app: App) -> None:
 # --------------------------------------------------------------------------- #
 def acquire_single_instance():
     try:
-        handle = win32event.CreateMutex(None, False, "Local\\FLStudioDiscordRPC_SingleInstance")
+        handle = win32event.CreateMutex(None, False, "Local\\flrpc_SingleInstance")
         if win32api.GetLastError() == winerror.ERROR_ALREADY_EXISTS:
             return None
         return handle
@@ -597,7 +608,7 @@ def main() -> None:
         pystray.Menu.SEPARATOR,
         pystray.MenuItem("Quit", app.quit),
     )
-    app.icon = pystray.Icon("fl_studio_rpc", make_icon(app.error), APP_NAME, menu)
+    app.icon = pystray.Icon("flrpc", make_icon(app.error), APP_NAME, menu)
     app.icon.run(setup=app.on_ready)
     log.info("Exited cleanly")
 
@@ -607,5 +618,5 @@ if __name__ == "__main__":
         main()
     except Exception:
         log.critical("Fatal error in main()", exc_info=True)
-        message_box(f"{APP_NAME} crashed. See fl_rpc_error.log for details.")
+        message_box(f"{APP_NAME} crashed. See {LOG_PATH} for details.")
         sys.exit(1)
