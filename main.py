@@ -28,7 +28,7 @@ from typing import Any, Optional
 APP_NAME = "flrpc"
 DEFAULT_INVITE = "https://discord.gg/ycZNxqDXve"
 # Replace with your Discord Application ID. Client IDs are public, not secret.
-DEFAULT_CLIENT_ID = "YOUR_APPLICATION_ID"
+DEFAULT_CLIENT_ID = "1575012790211444839"
 UNTITLED = "Untitled Project"
 SECRET = "Secret Project"
 FL_PROCESSES = {"fl64.exe", "fl.exe"}
