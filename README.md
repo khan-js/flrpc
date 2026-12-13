@@ -1,6 +1,6 @@
 <div align="center">
 
-# FLRPC: FL Rich Presence
+# FLRPC: FL Studio Rich Presence
 
 **Show what you're making in FL Studio on your Discord profile.**
 
@@ -14,30 +14,30 @@ Project name · Tempo (BPM) · Time signature · Playing / Cooking / Idling
 
 ---
 
-## ✨ Features
+## Features
 
-- 🎶 **Project name** read from the FL Studio window title
-- 🥁 **Tempo (BPM)** and **time signature** read from your `.flp` file, updated when you save
-- 🎧 **Live status:** *Cooking (Playing)*, *Cooking*, or *Idling*, based on audio output and window focus
-- 🔘 **"Join Discord Community" button** on your profile (can be turned off)
-- 🧊 **Runs quietly** in the system tray
-- 🔒 **Privacy toggles:** hide your project name or BPM from the tray menu
-- 🔄 **Auto-reconnect** when Discord or FL Studio is closed and reopened
-- 🪵 **Error log** you can open from the tray (`View Error Log`)
+- **Project name** read from the FL Studio window title
+- **Tempo (BPM)** and **time signature** read from your `.flp` file, updated when you save
+- **Live status:** Cooking (Playing), Cooking, or Idling, based on audio output and window focus
+- **"Join Discord Community" button** on your profile (can be turned off)
+- **Runs quietly** in the system tray
+- **Privacy toggles:** hide your project name or BPM from the tray menu
+- **Auto-reconnect** when Discord or FL Studio is closed and reopened
+- **Error log** you can open from the tray (View Error Log)
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
-1. Download **`flrpc.exe`** from the [latest release](https://github.com/YOUR_USERNAME/flrpc/releases/latest).
+1. Download **flrpc.exe** from the [latest release](https://github.com/YOUR_USERNAME/flrpc/releases/latest).
 2. Double-click it. A tray icon appears in the bottom-right of your taskbar.
 3. Open FL Studio and make some music. Your Discord profile will update automatically.
 
 No Python, no setup, and no Discord developer account needed.
 
-> **Requirements:** Windows 10 or 11, the **Discord desktop app** (the browser version doesn't support Rich Presence), and FL Studio 2023 or newer.
+> **Requirements:** Windows 10 or 11, the Discord desktop app (the browser version doesn't support Rich Presence), and FL Studio 2023 or newer.
 
-### ⚠️ "Windows protected your PC" warning
+### "Windows protected your PC" warning
 
 Because flrpc is a free, unsigned app, Windows SmartScreen may show this the first time you run it:
 
@@ -48,7 +48,7 @@ This is normal for independent software. You can review the full source code in 
 
 ---
 
-## 🖥️ Using flrpc
+## Using flrpc
 
 Right-click the tray icon to access the menu:
 
@@ -62,7 +62,7 @@ Right-click the tray icon to access the menu:
 | **Reload config.json** | Applies changes you made to the config file |
 | **Quit** | Closes flrpc |
 
-The tray icon turns **red** if something needs attention. Open **View Error Log** for details.
+The tray icon turns red if something needs attention. Open **View Error Log** for details.
 
 ### Start with Windows (optional)
 
@@ -72,7 +72,7 @@ The tray icon turns **red** if something needs attention. Open **View Error Log*
 
 ---
 
-## ⚙️ Advanced Configuration
+## Advanced Configuration
 
 Most people never need this. To customize flrpc, create a `config.json` file in:
 
@@ -114,12 +114,12 @@ After editing, click **Reload config.json** in the tray menu. You don't need to 
 
 ---
 
-## 🛠️ Troubleshooting
+## Troubleshooting
 
 | Problem | Solution |
 |---------|----------|
 | Red tray icon | Right-click → **View Error Log** and read the most recent entry |
-| Status stuck on *Waiting for Discord...* | Make sure the **Discord desktop app** is open (not the browser) |
+| Status stuck on *Waiting for Discord...* | Make sure the Discord desktop app is open (not the browser) |
 | Nothing shows on my profile | In Discord: **Settings → Activity Privacy → Share my detected activity** should be on |
 | I can't see my own button | Discord hides your own Rich Presence buttons from you. Check the card from another account |
 | Project name shows *Untitled Project* | Save your project at least once so it has a name |
@@ -128,11 +128,11 @@ After editing, click **Reload config.json** in the tray menu. You don't need to 
 | `config.json` error in the log | Check the JSON syntax (quotes and commas), or delete the file to reset to defaults |
 | Antivirus flags `flrpc.exe` | A common false positive for PyInstaller builds. Add an exception or build from source |
 
-Still stuck? Ask in the community: **https://discord.gg/ycZNxqDXve**
+Still stuck? Ask in the community: https://discord.gg/ycZNxqDXve
 
 ---
 
-## 🧑‍💻 For Developers
+## For Developers
 
 <details>
 <summary><b>Run from source</b></summary>
@@ -175,23 +175,16 @@ If you fork flrpc and want your own app name and images:
 
 ---
 
-## 🤝 Community & Support
+## Community & Support
 
 Join the Discord for help, feature requests, and release announcements:
 
-**👉 https://discord.gg/ycZNxqDXve**
+**https://discord.gg/ycZNxqDXve**
 
 Found a bug? Open an [issue](https://github.com/YOUR_USERNAME/flrpc/issues) and attach the contents of `fl_rpc_error.log`, with any personal paths removed.
 
 ---
 
-## 📄 License
+## License
 
 Released under the [MIT License](LICENSE).
-
-<div align="center">
-
-Made for producers, by producers. 🎵
-
-</div>
-```
