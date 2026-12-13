@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎛️ flrpc
+# FLRPC: FL Rich Presence
 
 **Show what you're making in FL Studio on your Discord profile.**
 
